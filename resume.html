@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information Form</title>
+    <style>
+        /* Base page layout */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f8ff; /* Alice Blue background for the entire page */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Container box around the form */
+        .form-container {
+            background-color: #e6f2ff; /* Light blue color inside the box */
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid #b3d7ff; /* Slightly darker blue border */
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* Heading inside the box */
+        h2 {
+            margin-top: 0;
+            color: #004085;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Form groups positioning */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        /* Input field labels */
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #003366;
+        }
+
+        /* Text, email, and number inputs */
+        input[type="text"], 
+        input[type="email"], 
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #a3c2e6;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        /* Focus state for better accessibility */
+        input[type="text"]:focus, 
+        input[type="email"]:focus, 
+        input[type="number"]:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.25);
+        }
+
+        /* Layout for inline options */
+        .radio-group, 
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            background-color: #ffffff; /* White background for choices to stand out */
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #e1ecf7;
+        }
+
+        .radio-group label, 
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            font-weight: normal;
+            gap: 5px;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        /* Button group layout */
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        /* Styled action buttons */
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button[type="submit"] {
+            background-color: #007bff;
+            color: white;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        button[type="reset"] {
+            background-color: #dae0e5;
+            color: #495057;
+        }
+
+        button[type="reset"]:hover {
+            background-color: #d3d9df;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Container box wraps around the heading and form -->
+    <div class="form-container">
+        <h2>Student Information Form</h2>
+
+        <form action="/submit-form-endpoint" method="POST">
+            
+            <!-- Name Field -->
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="student_name" placeholder="Enter your full name" required>
+            </div>
+
+            <!-- Email Field -->
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="student_email" placeholder="Enter your email" required>
+            </div>
+
+            <!-- Roll No Field -->
+            <div class="form-group">
+                <label for="roll_no">Roll No.:</label>
+                <input type="number" id="roll_no" name="roll_number" placeholder="Enter your roll number" required>
+            </div>
+
+            <!-- Gender Field -->
+            <div class="form-group">
+                <label>Gender:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="gender" value="male" required> Male</label>
+                    <label><input type="radio" name="gender" value="female"> Female</label>
+                    <label><input type="radio" name="gender" value="other"> Other</label>
+                </div>
+            </div>
+
+            <!-- Interest Field -->
+            <div class="form-group">
+                <label>Interests:</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="interests" value="sports"> Sports</label>
+                    <label><input type="checkbox" name="interests" value="music"> Music</label>
+                    <label><input type="checkbox" name="interests" value="coding"> Coding</label>
+                    <label><input type="checkbox" name="interests" value="arts"> Arts</label>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+                <button type="submit">Submit</button>
+                <button type="reset">Reset Form</button>
+            </div>
+
+        </form>
+    </div>
+
+</body>
+</html>
